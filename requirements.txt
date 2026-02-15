@@ -1,0 +1,6 @@
+pillow
+opencv
+rembg[cpu]
+SegmentAnything
+Numpy
+Scikit-image
