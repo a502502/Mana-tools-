@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>تغيير الحجم - Mana Tools</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header>
+        <h1>تغيير حجم الصورة</h1>
+    </header>
+
+    <main>
+        <div class="tool-box">
+            <form method="POST" enctype="multipart/form-data">
+                <input type="file" name="image" required><br>
+                <input type="number" name="width" placeholder="العرض" required>
+                <input type="number" name="height" placeholder="الارتفاع" required><br>
+                <button type="submit">تغيير الحجم</button>
+            </form>
+        </div>
+    </main>
+</body>
+</html>

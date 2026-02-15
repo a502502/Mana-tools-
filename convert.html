@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>تحويل الصور - Mana Tools</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header>
+        <h1>تحويل الصور</h1>
+    </header>
+
+    <main>
+        <div class="tool-box">
+            <form method="POST" enctype="multipart/form-data">
+                <input type="file" name="image" required><br>
+                <button type="submit">تحويل</button>
+            </form>
+        </div>
+    </main>
+</body>
+</html>

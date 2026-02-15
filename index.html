@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <body></body>
+    <title>Mana لتحرير الصور</title>
+    <style>
+        body, html { margin: 0; padding: 0; font-family: Arial; background: #1a3c8a; color: white; height: 100vh; display: flex; justify-content: center; align-items: center; }
+        .main-screen { text-align: center; }
+        .logo { font-size: 36px; font-weight: bold; margin-bottom: 50px; }
+        .icons { display: flex; justify-content: center; gap: 40px; }
+        .icon { width: 80px; height: 80px; background: rgba(255,255,255,0.2); border-radius: 15px; display: flex; justify-content: center; align-items: center; font-size: 28px; cursor: pointer; transition: 0.3s; }
+        .icon:hover { background: rgba(255,255,255,0.4); }
+        .service-screen { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #1a3c8a; justify-content: center; align-items: center; z-index: 100; }
+        .service-box { background: #888; padding: 30px; border-radius: 20px; width: 400px; text-align: center; }
+        .close-btn { margin-top: 20px; padding: 10px 20px; cursor: pointer; border: none; border-radius: 10px; background: #333; color: white; font-weight: bold; }
+        input, select { margin: 5px 0; padding: 5px; width: 80%; border-radius: 5px; border: none; }
+        button.submit-btn { padding: 10px 20px; margin-top: 10px; cursor: pointer; border: none; border-radius: 10px; background: #333; color: white; font-weight: bold; }
+    </style>
+</head>
+<body>
+ 
+<link rel="icon" type="image/png" href="{{ url_for('static', filename='logo.png') }}">
+
+<img src="{{ url_for('static', filename='logo.png') }}" alt="أيقونة الموقع" style="width:50px; height:50px; position:fixed; top:10px; right:10px;">
+
+<div class="main-screen">
+    <div class="logo">Mana Tools</div>
+    <div class="icons">
+        
+    <div class="icon-container" onclick="openService('resize')">
+        <div class="icon">📐</div>
+        <div class="icon-label">تغيير الحجم</div>
+    </div>
+    <div class="icon-container" onclick="openService('remove_bg')">
+        <div class="icon">🖼️</div>
+        <div class="icon-label">إزالة الخلفية</div>
+    </div>
+    <div class="icon-container" onclick="openService('convert')">
+        <div class="icon">🔄</div>
+        <div class="icon-label">تحويل الصيغة</div>
+    </div>
+</div>
+
+<!-- تغيير الحجم -->
+<div class="service-screen" id="resize">
+    <div class="service-box">
+        <h2>تغيير الحجم</h2>
+        <form action="/resize" method="post" enctype="multipart/form-data">
+            <input type="file" name="file" required><br>
+            <input type="number" name="width" placeholder="العرض" required><br>
+            <input type="number" name="height" placeholder="الارتفاع" required><br>
+            <button class="submit-btn" type="submit">تطبيق</button>
+        </form>
+        <button class="close-btn" onclick="closeService('resize')">إغلاق</button>
+    </div>
+</div>
+
+<!-- إزالة الخلفية -->
+<div class="service-screen" id="remove_bg">
+    <div class="service-box">
+        <h2>إزالة الخلفية</h2>
+        <form action="/remove_bg" method="post" enctype="multipart/form-data">
+            <input type="file" name="file" required><br>
+            <button class="submit-btn" type="submit">تطبيق</button>
+        </form>
+        <button class="close-btn" onclick="closeService('remove_bg')">إغلاق</button>
+    </div>
+</div>
+
+<!-- تحويل الصيغة -->
+<div class="service-screen" id="convert">
+    <div class="service-box">
+        <h2>تحويل الصيغة</h2>
+        <form action="/convert" method="post" enctype="multipart/form-data">
+            <input type="file" name="file" required><br>
+            <select name="format">
+                <option value="PNG">PNG</option>
+                <option value="JPG">JPG</option>
+                <option value="WEBP">WEBP</option>
+                <option value="GIF">GIF</option>
+            </select><br>
+            <button class="submit-btn" type="submit">تطبيق</button>
+        </form>
+        <button class="close-btn" onclick="closeService('convert')">إغلاق</button>
+    </div>
+</div>
+
+<!-- بنر علوي -->
+<div id="startio-top-banner" style="width:100%; height:90px; text-align:center; margin-bottom:20px;"></div>
+
+<!-- الشاشة الرئيسية -->
+<div class="main-screen">
+    <div class="logo">Mana Tools</div>
+    <div class="icons">
+        <div class="icon-container" onclick="openService('resize')">
+            <div class="icon">📐</div>
+            <div class="icon-label">تغيير الحجم</div>
+        </div>
+        <div class="icon-container" onclick="openService('remove_bg')">
+            <div class="icon">🖼️</div>
+            <div class="icon-label">إزالة الخلفية</div>
+        </div>
+        <div class="icon-container" onclick="openService('convert')">
+            <div class="icon">🔄</div>
+            <div class="icon-label">تحويل الصيغة</div>
+        </div>
+    </div>
+</div>
+
+
+
+<script>
+function openService(id) { document.getElementById(id).style.display="flex"; }
+function closeService(id) { document.getElementById(id).style.display="none"; }
+</script>
+
+</body>
+</html>
+

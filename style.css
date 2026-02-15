@@ -1,0 +1,92 @@
+body {
+    background-color: #1E90FF; /* أزرق */
+    color: white;
+    font-family: Arial, sans-serif;
+    text-align: center;
+}
+
+header {
+    padding: 20px;
+}
+
+.logo {
+    width: 100px;
+}
+
+.tools {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin: 50px 0;
+}
+
+.tool {
+    display: block;
+    background-color: white;
+    color: #1E90FF;
+    padding: 20px 30px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.tool:hover {
+    background-color: #ddd;
+}
+
+.tool-box {
+    background-color: #2f2f2f; /* رمادي غامق */
+    padding: 30px;
+    display: inline-block;
+    border-radius: 15px;
+}
+
+.tool-box input, .tool-box button {
+    padding: 10px 20px;
+    margin: 10px;
+    border-radius: 8px;
+    border: none;
+}
+
+.tool-box button {
+    background-color: #1E90FF;
+    color: white;
+    cursor: pointer;
+}
+
+.ad-banner {
+    background-color: #fff;
+    color: #1E90FF;
+    padding: 10px;
+    margin: 10px 0;
+    font-weight: bold;
+}
+
+.popup-ad {
+    display: none;
+    position: fixed;
+    top: 20%;
+    left: 30%;
+    background-color: #fff;
+    color: #1E90FF;
+    padding: 20px;
+    border-radius: 10px;
+    font-weight: bold;
+    z-index: 1000;
+}
+.icons {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+}
+
+.icon-container {
+    text-align: center; /* يجعل النص أسفل الأيقونة */
+    cursor: pointer;
+}
+
+.icon-label {
+    margin-top: 10px;
+    font-size: 16px;
+    color: white;
+}
